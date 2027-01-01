@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1280px; height: 720px;
+    background: #EDF0EE;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: #15201C;
+    padding: 36px 40px;
+    display: flex; flex-direction: column;
+  }
+  .header {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1.5px solid #15201C; padding-bottom: 12px; margin-bottom: 24px;
+  }
+  .title { font-family: Georgia, serif; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+  .meta { font-family: Consolas, monospace; font-size: 12px; color: #4A5A53; }
+  .main { display: grid; grid-template-columns: 185px 1fr 220px; gap: 22px; flex: 1; }
+  .col-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    color: #2B6B5E; margin-bottom: 10px; text-transform: uppercase;
+  }
+  .panel {
+    background: #FFFFFF; border: 1px solid #C8D0CC; border-radius: 6px; padding: 14px;
+  }
+  .sources { display: flex; flex-direction: column; gap: 12px; }
+  .src-card {
+    background: #FFFFFF; border: 1px solid #C8D0CC; border-left: 3px solid #2B6B5E;
+    border-radius: 4px; padding: 12px;
+  }
+  .src-card strong { display: block; font-size: 13px; margin-bottom: 4px; }
+  .src-card span { font-size: 11.5px; color: #4A5A53; line-height: 1.4; display: block; }
+  .tiers { display: flex; flex-direction: column; gap: 16px; }
+  .tier {
+    background: #FFFFFF; border: 1px solid #C8D0CC; border-radius: 6px; padding: 14px 18px;
+  }
+  .tier-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px; border-bottom: 1px solid #E3E8E5; padding-bottom: 6px;
+  }
+  .tier-head strong { font-size: 13.5px; color: #15201C; }
+  .tier-head code { font-family: Consolas, monospace; font-size: 11px; color: #2B6B5E; background: #EAF1EF; padding: 2px 6px; border-radius: 3px; }
+  .boxes { display: grid; gap: 10px; }
+  .boxes-4 { grid-template-columns: repeat(4, 1fr); }
+  .boxes-3 { grid-template-columns: repeat(3, 1fr); }
+  .boxes-2 { grid-template-columns: repeat(2, 1fr); }
+  .box {
+    background: #F7F9F8; border: 1px solid #D7DDD9; border-radius: 4px; padding: 9px 10px;
+  }
+  .box strong { display: block; font-size: 12px; color: #15201C; margin-bottom: 2px; }
+  .box span { font-size: 10.5px; color: #4A5A53; line-height: 1.35; display: block; }
+  .box.accent { border-color: #2B6B5E; background: #EFF5F3; }
+  .box.warn { border-color: #A4462B; background: #FAF2EF; }
+  .arrow-row {
+    text-align: center; font-family: Consolas, monospace; font-size: 11px;
+    color: #2B6B5E; margin: -9px 0;
+  }
+  .devops {
+    background: #15201C; color: #EDF0EE; border-radius: 6px; padding: 16px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .devops .col-label { color: #8AC2B5; margin-bottom: 2px; }
+  .dev-item {
+    border: 1px solid #30413B; background: #1D2B26; border-radius: 4px; padding: 10px;
+  }
+  .dev-item strong { display: block; font-size: 12px; color: #FFFFFF; margin-bottom: 3px; }
+  .dev-item span { font-size: 10.5px; color: #B8C4BF; line-height: 1.35; display: block; }
+  .footer {
+    display: flex; justify-content: space-between; margin-top: 16px;
+    font-family: Consolas, monospace; font-size: 11px; color: #56665F;
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">ReturnSense — Three-Tier Architecture</div>
+    <div class="meta">UBI-EC27-20 · Vidhyadhar Adasul · NIT-KKR, Pune</div>
+  </div>
+
+  <div class="main">
+    <!-- Data Sources -->
+    <div class="sources">
+      <div class="col-label">Sources</div>
+      <div class="src-card">
+        <strong>Olist Public Dataset</strong>
+        <span>9 CSV tables<br/>99,441 orders<br/>99,224 reviews<br/>3,095 sellers</span>
+      </div>
+      <div class="src-card">
+        <strong>Seller Standards Policy</strong>
+        <span>POL-LOG / PQ / SB / GOV clauses (JSON + Markdown)</span>
+      </div>
+      <div class="src-card">
+        <strong>Local LLM Runtime</strong>
+        <span>Ollama qwen3:8b<br/>(think=False)<br/>+ offline fallbacks</span>
+      </div>
+      <div class="src-card">
+        <strong>Embeddings</strong>
+        <span>Multilingual MiniLM-L12-v2 (384-dim vectors)</span>
+      </div>
+    </div>
+
+    <!-- 3 Tiers -->
+    <div class="tiers">
+      <!-- Tier 1 -->
+      <div class="tier">
+        <div class="tier-head">
+          <strong>Tier 1 — Presentation Layer (Case File SPA)</strong>
+          <code>React 19 · Vite · TypeScript · Recharts</code>
+        </div>
+        <div class="boxes boxes-4">
+          <div class="box"><strong>Dashboard</strong><span>Hero KPIs, cause arc, delay corr., DQ strip</span></div>
+          <div class="box"><strong>Sellers & Portal</strong><span>Risk drill-down, KG graph, trend, FR-S02</span></div>
+          <div class="box accent"><strong>Evidence Chat</strong><span>Grounded answers, citations, trace</span></div>
+          <div class="box warn"><strong>Notices & Audit</strong><span>Letter view, stamp seal, 403/200 gate</span></div>
+        </div>
+      </div>
+
+      <div class="arrow-row">▲▼ REST / JSON · JWT Bearer Auth · OpenAPI /docs</div>
+
+      <!-- Tier 2 -->
+      <div class="tier">
+        <div class="tier-head">
+          <strong>Tier 2 — Application & Data Serving Layer</strong>
+          <code>FastAPI · PostgreSQL 16 + pgvector · Neo4j 5.26</code>
+        </div>
+        <div class="boxes boxes-3">
+          <div class="box"><strong>FastAPI Routers</strong><span>auth · metrics · kg · chat · notices · JSON logs + X-Request-ID</span></div>
+          <div class="box accent"><strong>PostgreSQL + pgvector</strong><span>12 relational tables, 384-d embeddings, audit_log</span></div>
+          <div class="box"><strong>Neo4j Knowledge Graph</strong><span>Seller → Category → Issue → Review → Policy</span></div>
+        </div>
+      </div>
+
+      <div class="arrow-row">▲▼ Gold tables synced via pipelines/sync_data.py (Parquet cache fallback)</div>
+
+      <!-- Tier 3 -->
+      <div class="tier">
+        <div class="tier-head">
+          <strong>Tier 3 — Data Engineering & AI Layer</strong>
+          <code>Databricks Delta · Hybrid GraphRAG · Agent</code>
+        </div>
+        <div class="boxes boxes-3">
+          <div class="box"><strong>Medallion Pipeline (00–07)</strong><span>Bronze → Silver (+ DQ) → ML (TF-IDF + Calib. LR) → 14 Gold tables</span></div>
+          <div class="box accent"><strong>Hybrid GraphRAG</strong><span>pgvector + KG expansion, citations, out-of-corpus refusal</span></div>
+          <div class="box warn"><strong>Seller Improvement Agent</strong><span>Ollama tool-calling loop, MAX_STEPS=8, draft-only gate</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DevOps -->
+    <div class="devops">
+      <div class="col-label">DevOps (Cross-Cutting)</div>
+      <div class="dev-item">
+        <strong>Docker Compose</strong>
+        <span>postgres · neo4j · pipeline · backend · frontend</span>
+      </div>
+      <div class="dev-item">
+        <strong>GitHub Actions CI</strong>
+        <span>ruff (0 errors) · pytest (81% cov) · Vite build · 3 Docker builds</span>
+      </div>
+      <div class="dev-item">
+        <strong>Config & Security</strong>
+        <span>.env.example only · JWT RBAC (401/403) · no secrets in Git</span>
+      </div>
+      <div class="dev-item">
+        <strong>Quality & Eval</strong>
+        <span>AC-01: 72.5% LR / 76.25% SVM<br/>AC-12: 12/12 HIT · 4/4 declined</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Users: Category Managers (approver) · Seller Quality Analysts (analyst) · Sellers (FR-S02 scorecard)</span>
+    <span>Local-first & zero paid API requirement</span>
+  </div>
+</body>
+</html>
