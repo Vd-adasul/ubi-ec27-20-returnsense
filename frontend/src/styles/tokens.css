@@ -1,0 +1,71 @@
+/* ReturnSense — "Case File" Design Tokens (Single Source of Truth) */
+/* No literal hex colors or font-family declarations outside this file. */
+
+:root {
+  /* Core 7-token palette */
+  --canvas: #EDF0EE;
+  --ink: #15201C;
+  --surface: #FFFFFF;
+  --line: #D7DDD9;
+  --evidence: #2B6B5E;
+  --attention: #A4462B;
+  --resolved: #3B6E4F;
+
+  /* Derived tints strictly from the core 7 tokens */
+  --ink-muted: color-mix(in srgb, var(--ink) 64%, var(--canvas));
+  --ink-subtle: color-mix(in srgb, var(--ink) 46%, var(--canvas));
+  --canvas-hover: color-mix(in srgb, var(--ink) 4%, var(--canvas));
+  --canvas-deep: color-mix(in srgb, var(--ink) 7%, var(--canvas));
+  --line-strong: color-mix(in srgb, var(--ink) 22%, var(--line));
+
+  --evidence-tint: color-mix(in srgb, var(--evidence) 10%, var(--surface));
+  --evidence-border: color-mix(in srgb, var(--evidence) 34%, var(--line));
+  --evidence-hover: color-mix(in srgb, var(--evidence) 88%, var(--ink));
+
+  --attention-tint: color-mix(in srgb, var(--attention) 10%, var(--surface));
+  --attention-border: color-mix(in srgb, var(--attention) 36%, var(--line));
+
+  --resolved-tint: color-mix(in srgb, var(--resolved) 11%, var(--surface));
+  --resolved-border: color-mix(in srgb, var(--resolved) 36%, var(--line));
+  --resolved-hover: color-mix(in srgb, var(--resolved) 88%, var(--ink));
+
+  --scrim: color-mix(in srgb, var(--ink) 42%, transparent);
+
+  /* Cause chart mapping strictly within the 7 tokens */
+  --cause-logistics: var(--evidence);
+  --cause-quality: var(--attention);
+  --cause-seller: var(--ink);
+
+  /* Typography */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Elements-of-Typographic-Style ratios (base 14px / 1.25 scale) */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.8125rem;    /* 13px */
+  --text-base: 0.875rem;   /* 14px */
+  --text-md: 1rem;         /* 16px */
+  --text-lg: 1.25rem;      /* 20px */
+  --text-xl: 1.625rem;     /* 26px */
+  --text-hero: clamp(2.4rem, 3.8vw, 3.25rem);
+
+  /* Spacing & Layout */
+  --rail-expanded: 240px;
+  --rail-collapsed: 64px;
+  --topbar-h: 64px;
+  --gutter-desktop: 32px;
+  --gutter-mobile: 16px;
+  --content-max: 1280px;
+
+  /* Intent-based border radii */
+  --radius-sharp: 2px;     /* data tables, inline bars */
+  --radius-sm: 4px;        /* evidence chips, inputs, buttons */
+  --radius-md: 8px;        /* panels, chat bubbles */
+  --radius-pill: 999px;    /* dots, avatars */
+
+  /* Motion */
+  --dur-fast: 120ms;
+  --dur-med: 260ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

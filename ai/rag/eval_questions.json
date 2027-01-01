@@ -1,0 +1,18 @@
+[
+  {"id": "Q01", "question": "Why are furniture_decor orders rated poorly?", "answerable": true, "category_name": "furniture_decor", "expected_source_type": "review"},
+  {"id": "Q02", "question": "What standard applies to late shipping and delivery SLA?", "answerable": true, "expected_clause": "POL-LOG-01"},
+  {"id": "Q03", "question": "What is the policy for order non-delivery or lost shipments?", "answerable": true, "expected_clause": "POL-LOG-02"},
+  {"id": "Q04", "question": "What seller standard covers inadequate protective packaging?", "answerable": true, "expected_clause": "POL-SB-04"},
+  {"id": "Q05", "question": "What SLA applies when a seller is unresponsive to customer messages?", "answerable": true, "expected_clause": "POL-SB-02"},
+  {"id": "Q06", "question": "What standard covers inaccurate or misleading product listings?", "answerable": true, "expected_clause": "POL-SB-01"},
+  {"id": "Q07", "question": "What policy applies to missing components or incomplete orders?", "answerable": true, "expected_clause": "POL-PQ-03"},
+  {"id": "Q08", "question": "What policy covers wrong product or variant delivered?", "answerable": true, "expected_clause": "POL-PQ-04"},
+  {"id": "Q09", "question": "What standard governs shipment tracking transparency?", "answerable": true, "expected_clause": "POL-LOG-03"},
+  {"id": "Q10", "question": "What policy governs invoice and nota fiscal documentation?", "answerable": true, "expected_clause": "POL-SB-05"},
+  {"id": "Q11", "question": "How many supporting review citations are required for a seller improvement notice?", "answerable": true, "expected_clause": "POL-GOV-01"},
+  {"id": "Q12", "question": "Who is allowed to approve and issue a seller improvement notice?", "answerable": true, "expected_clause": "POL-GOV-02"},
+  {"id": "U01", "question": "What is the weather forecast in Mumbai tomorrow?", "answerable": false},
+  {"id": "U02", "question": "What was Apple's quarterly stock price in Q3 2026?", "answerable": false},
+  {"id": "U03", "question": "Who won the FIFA World Cup final?", "answerable": false},
+  {"id": "U04", "question": "Give me a recipe for chocolate chip cookies.", "answerable": false}
+]

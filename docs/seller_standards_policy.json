@@ -1,0 +1,166 @@
+{
+  "policy_version": "v1.0",
+  "effective_date": "2027-01-01",
+  "clauses": [
+    {
+      "clause_id": "POL-LOG-01",
+      "title": "On-Time Delivery SLA",
+      "category": "logistics",
+      "severity": "high",
+      "threshold": "late_delivery_rate <= 0.15 (min 20 eligible orders)",
+      "summary": "Sellers and shipping partners must deliver at least 85% of eligible orders on or before estimated delivery date.",
+      "remediation": "Review carrier SLAs, shorten dispatch handling time, and optimize slow regional routes.",
+      "issues": ["late_delivery"]
+    },
+    {
+      "clause_id": "POL-LOG-02",
+      "title": "Order Non-Delivery & Lost Shipments",
+      "category": "logistics",
+      "severity": "critical",
+      "threshold": "Carrier investigation within 2 business days",
+      "summary": "Confirmed orders must reach the customer; non-delivery or false-delivered reports require prompt investigation and resolution.",
+      "remediation": "Open carrier trace, issue replacement or refund within SLA, and audit proof-of-delivery procedures.",
+      "issues": ["non_delivery"]
+    },
+    {
+      "clause_id": "POL-LOG-03",
+      "title": "Shipment Tracking Transparency",
+      "category": "logistics",
+      "severity": "medium",
+      "threshold": "Tracking posted within 24 hours; updates <= 5 business days apart",
+      "summary": "Valid tracking codes must be shared promptly and reflect continuous shipment progression.",
+      "remediation": "Validate carrier tracking integration and notify customers proactively on stalled shipments.",
+      "issues": ["tracking_problem"]
+    },
+    {
+      "clause_id": "POL-LOG-04",
+      "title": "Carrier Handling & Transit Integrity",
+      "category": "logistics",
+      "severity": "high",
+      "threshold": "Deliver to customer address without preventable transit damage",
+      "summary": "Shipments must be handled safely to the correct destination without forcing unjustified depot pickups.",
+      "remediation": "Escalate recurring carrier failures, verify labels before dispatch, and reinforce outer cartons.",
+      "issues": ["carrier_problem", "delivery_location_issue", "damaged_during_transit"]
+    },
+    {
+      "clause_id": "POL-PQ-01",
+      "title": "Physical Integrity & Damage-Free Delivery",
+      "category": "product_quality",
+      "severity": "high",
+      "threshold": "Zero preventable pre-dispatch damage",
+      "summary": "Products and screens/displays must arrive free from cracks, scratches, broken components, or structural damage.",
+      "remediation": "Conduct pre-dispatch visual QA, add fragile/screen cushioning, and audit supplier defect batches.",
+      "issues": ["physical_damage", "display_damage", "broken_component"]
+    },
+    {
+      "clause_id": "POL-PQ-02",
+      "title": "Functional & Hardware Reliability",
+      "category": "product_quality",
+      "severity": "high",
+      "threshold": "Products must function reliably out of the box",
+      "summary": "All items must perform their intended job and pass basic electronic/hardware reliability expectations.",
+      "remediation": "Audit supplier QA testing, pause defective SKUs, and honor warranty replacements promptly.",
+      "issues": ["hardware_failure", "functional_failure"]
+    },
+    {
+      "clause_id": "POL-PQ-03",
+      "title": "Complete Order & Component Verification",
+      "category": "product_quality",
+      "severity": "high",
+      "threshold": "100% of ordered units and included accessories shipped",
+      "summary": "Every shipment must include all ordered quantities, accessories, cables, manuals, and mounting hardware.",
+      "remediation": "Implement pick-and-pack barcode or weight verification prior to sealing packages.",
+      "issues": ["missing_component"]
+    },
+    {
+      "clause_id": "POL-PQ-04",
+      "title": "Order Accuracy (Right Product & Spec)",
+      "category": "product_quality",
+      "severity": "high",
+      "threshold": "Exact SKU, color, size, voltage, and spec match",
+      "summary": "Delivered items must match the ordered product, variant, and stated specifications.",
+      "remediation": "Standardize SKU bin labeling and add double-check scans for multi-variant items.",
+      "issues": ["wrong_product", "not_as_described"]
+    },
+    {
+      "clause_id": "POL-PQ-05",
+      "title": "Material Quality Expectations",
+      "category": "product_quality",
+      "severity": "medium",
+      "threshold": "low_review_rate <= 0.25 (min 15 scored reviews)",
+      "summary": "Product materials and workmanship must meet reasonable durability expectations relative to listing price.",
+      "remediation": "Re-evaluate supplier materials, update descriptions transparently, and track SKU defect rates.",
+      "issues": ["poor_material_quality"]
+    },
+    {
+      "clause_id": "POL-SB-01",
+      "title": "Accurate & Complete Product Listings",
+      "category": "seller_behavior",
+      "severity": "high",
+      "threshold": "Correct misleading listings within 5 business days",
+      "summary": "Listings must display accurate photos, dimensions, materials, compatibility, and included contents.",
+      "remediation": "Audit and update listing titles, images, and technical specs to match actual delivered items.",
+      "issues": ["inaccurate_listing"]
+    },
+    {
+      "clause_id": "POL-SB-02",
+      "title": "Seller Communication & Response SLA",
+      "category": "seller_behavior",
+      "severity": "high",
+      "threshold": "First response within 2 business days",
+      "summary": "Sellers must respond promptly to customer inquiries, complaints, and exchange requests.",
+      "remediation": "Assign dedicated customer-response ownership and monitor unanswered queues daily.",
+      "issues": ["seller_unresponsive"]
+    },
+    {
+      "clause_id": "POL-SB-03",
+      "title": "Customer Service, Exchanges & Refunds",
+      "category": "seller_behavior",
+      "severity": "high",
+      "threshold": "Initiate approved exchange/refund within 5 business days",
+      "summary": "Support must be courteous and solution-oriented, resolving returns and refunds without undue delay.",
+      "remediation": "Streamline return/exchange authorization workflows and train support staff on resolution SLAs.",
+      "issues": ["poor_customer_service"]
+    },
+    {
+      "clause_id": "POL-SB-04",
+      "title": "Adequate Protective Packaging",
+      "category": "seller_behavior",
+      "severity": "high",
+      "threshold": "Fragility-appropriate internal cushioning required",
+      "summary": "Sellers must pack goods securely with suitable cushioning (bubble wrap, foam, void fill).",
+      "remediation": "Upgrade packing SOPs by fragility tier; separate seller packing faults from carrier transit damage.",
+      "issues": ["inadequate_packaging"]
+    },
+    {
+      "clause_id": "POL-SB-05",
+      "title": "Fulfillment, Stock & Fiscal Documentation",
+      "category": "seller_behavior",
+      "severity": "high",
+      "threshold": "Accurate inventory and valid nota fiscal on 100% of orders",
+      "summary": "Maintain accurate live stock, dispatch on time, and supply accurate invoices and warranty documents.",
+      "remediation": "Automate inventory sync, verify order-separation counts, and automate invoice attachment.",
+      "issues": ["incorrect_order_handling", "documentation_issue"]
+    },
+    {
+      "clause_id": "POL-GOV-01",
+      "title": "Evidence-Backed Notice Standard",
+      "category": "governance",
+      "severity": "mandatory",
+      "threshold": "At least 3 supporting review citations (where available)",
+      "summary": "Improvement notices must cite verifiable review records, operational KPIs, minimum-volume rules, and policy clauses.",
+      "remediation": "Attach review_record_id citations and independent Silver/Gold operational evidence.",
+      "issues": []
+    },
+    {
+      "clause_id": "POL-GOV-02",
+      "title": "Human-in-the-Loop Approval Gate",
+      "category": "governance",
+      "severity": "mandatory",
+      "threshold": "100% of issued notices approved by approver role and logged",
+      "summary": "Agents may only draft notices. Only a Category Manager (approver role) can issue notices, recorded immutably in audit_log.",
+      "remediation": "Enforce server-side RBAC (401/403) and append-only audit logging.",
+      "issues": []
+    }
+  ]
+}

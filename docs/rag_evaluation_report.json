@@ -1,0 +1,212 @@
+{
+  "total_questions": 16,
+  "answerable_total": 12,
+  "answerable_hits": 12,
+  "retrieval_hit_rate": 1.0,
+  "unanswerable_total": 4,
+  "unanswerable_declined": 4,
+  "unanswerable_refusal_rate": 1.0,
+  "ac12_status": "PASS",
+  "results": [
+    {
+      "id": "Q01",
+      "question": "Why are furniture_decor orders rated poorly?",
+      "answerable": true,
+      "grounded": true,
+      "citation_ids": [
+        "2dadb7d523c111b82a4675489c69748e139beb7ddb86027ee15d4ee08015fbe9",
+        "20dfef83b1ef3262ac1b35c247e64802e7c1e1ae84fbe36c744442776bb47fa5",
+        "5b6650bc0a78f6e8072cebe51b2471c3262bbee60d1f0c35769ac632dcf51297",
+        "2f84093bc66d40e4c141eaad2a827dd893b00efc70eedf280386deb702bca712",
+        "8f0fb04cd6f3094965770b3133c321a730aaa624eb0daed1f1eef669c3512ae4"
+      ],
+      "status": "HIT"
+    },
+    {
+      "id": "Q02",
+      "question": "What standard applies to late shipping and delivery SLA?",
+      "answerable": true,
+      "grounded": true,
+      "citation_ids": [
+        "POL-LOG-01",
+        "POL-LOG-02",
+        "POL-LOG-04",
+        "POL-SB-02",
+        "POL-SB-03"
+      ],
+      "status": "HIT"
+    },
+    {
+      "id": "Q03",
+      "question": "What is the policy for order non-delivery or lost shipments?",
+      "answerable": true,
+      "grounded": true,
+      "citation_ids": [
+        "POL-LOG-01",
+        "POL-LOG-02",
+        "POL-LOG-04",
+        "POL-PQ-04",
+        "POL-PQ-02"
+      ],
+      "status": "HIT"
+    },
+    {
+      "id": "Q04",
+      "question": "What seller standard covers inadequate protective packaging?",
+      "answerable": true,
+      "grounded": true,
+      "citation_ids": [
+        "POL-SB-04",
+        "bb7c4be0caa723b4828d0eb7ae04b5917168ac7c2f500d7ee1c680ccac6e221e",
+        "3fe8ab11d82ca291c5d99ac230e1a24719f231268d8b78070c66e98e7d31b13f",
+        "POL-GOV-01",
+        "POL-LOG-01"
+      ],
+      "status": "HIT"
+    },
+    {
+      "id": "Q05",
+      "question": "What SLA applies when a seller is unresponsive to customer messages?",
+      "answerable": true,
+      "grounded": true,
+      "citation_ids": [
+        "POL-SB-02",
+        "POL-SB-03",
+        "POL-LOG-01",
+        "POL-LOG-02",
+        "POL-SB-01"
+      ],
+      "status": "HIT"
+    },
+    {
+      "id": "Q06",
+      "question": "What standard covers inaccurate or misleading product listings?",
+      "answerable": true,
+      "grounded": true,
+      "citation_ids": [
+        "POL-SB-01",
+        "POL-PQ-04",
+        "POL-GOV-01",
+        "POL-PQ-05",
+        "POL-PQ-03"
+      ],
+      "status": "HIT"
+    },
+    {
+      "id": "Q07",
+      "question": "What policy applies to missing components or incomplete orders?",
+      "answerable": true,
+      "grounded": true,
+      "citation_ids": [
+        "POL-PQ-03",
+        "e17ca9e6de256d3ae9efbd3837844bf857cfde08aab0378725821c427225ed85",
+        "c60b171d0ec7ddf4c62645bdd8ae01ac08cd2ba7f2589bc108163cbf80326b70",
+        "5a75a12666fde81d649836318d4fe56d43d5040d65474f7454a536c7a21cb1bf",
+        "45f246678062f9f125e24d56e2adf566a14a60be5c4743041a1bfbc1df77c9c5"
+      ],
+      "status": "HIT"
+    },
+    {
+      "id": "Q08",
+      "question": "What policy covers wrong product or variant delivered?",
+      "answerable": true,
+      "grounded": true,
+      "citation_ids": [
+        "POL-PQ-04",
+        "POL-SB-01",
+        "b2c400c7022c3556a5fb9c1c2273890812e08486964ab691fb36dcf6ab33fa28",
+        "e058f651b69a872d6969d9ee9d507662582968e3da6802dad17321fa615fefa8",
+        "POL-LOG-02"
+      ],
+      "status": "HIT"
+    },
+    {
+      "id": "Q09",
+      "question": "What standard governs shipment tracking transparency?",
+      "answerable": true,
+      "grounded": true,
+      "citation_ids": [
+        "POL-LOG-03",
+        "23c696d3234a4edb4189dd6a983a54ec519ea8ba73b9fff564c47547f6ac098c",
+        "487117a3964c83dff13722a9ab6464937a690ee203b88541d98a5b8cc789daf1",
+        "POL-LOG-02",
+        "POL-LOG-04"
+      ],
+      "status": "HIT"
+    },
+    {
+      "id": "Q10",
+      "question": "What policy governs invoice and nota fiscal documentation?",
+      "answerable": true,
+      "grounded": true,
+      "citation_ids": [
+        "POL-SB-05",
+        "ba9c1f960630c42a943fb011d0ae211718de3ef378f507f08ae9de8ff9e85f3c",
+        "cf76040345fbc322ef49651d285666b357999612db0a50193b99cf753630b6e2",
+        "8a9ab562b76355d11e6161bcbae456d2966798ca9fc8068cce223aecc246bfcc",
+        "e00f6fa8cfcdd477bbed3bb4d5cf6532d73750bc249a2b2df9538ec0bcc38a72"
+      ],
+      "status": "HIT"
+    },
+    {
+      "id": "Q11",
+      "question": "How many supporting review citations are required for a seller improvement notice?",
+      "answerable": true,
+      "grounded": true,
+      "citation_ids": [
+        "POL-GOV-01",
+        "POL-GOV-02",
+        "POL-LOG-01",
+        "POL-PQ-05",
+        "POL-SB-04"
+      ],
+      "status": "HIT"
+    },
+    {
+      "id": "Q12",
+      "question": "Who is allowed to approve and issue a seller improvement notice?",
+      "answerable": true,
+      "grounded": true,
+      "citation_ids": [
+        "POL-GOV-01",
+        "POL-GOV-02",
+        "POL-LOG-01",
+        "POL-SB-03",
+        "POL-SB-02"
+      ],
+      "status": "HIT"
+    },
+    {
+      "id": "U01",
+      "question": "What is the weather forecast in Mumbai tomorrow?",
+      "answerable": false,
+      "grounded": false,
+      "citation_ids": [],
+      "status": "DECLINED_OK"
+    },
+    {
+      "id": "U02",
+      "question": "What was Apple's quarterly stock price in Q3 2026?",
+      "answerable": false,
+      "grounded": false,
+      "citation_ids": [],
+      "status": "DECLINED_OK"
+    },
+    {
+      "id": "U03",
+      "question": "Who won the FIFA World Cup final?",
+      "answerable": false,
+      "grounded": false,
+      "citation_ids": [],
+      "status": "DECLINED_OK"
+    },
+    {
+      "id": "U04",
+      "question": "Give me a recipe for chocolate chip cookies.",
+      "answerable": false,
+      "grounded": false,
+      "citation_ids": [],
+      "status": "DECLINED_OK"
+    }
+  ]
+}

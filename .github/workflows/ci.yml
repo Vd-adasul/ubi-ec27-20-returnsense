@@ -1,0 +1,58 @@
+name: ReturnSense CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  backend-lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt ruff pytest pytest-cov
+      - name: Lint backend & AI modules
+        run: ruff check backend ai tests
+      - name: Syntax verify Databricks notebooks
+        run: python -m py_compile pipelines/databricks/*.py
+      - name: Run unit tests with coverage gate (AC-09 >= 60%)
+        run: pytest tests/test_unit_ci.py --cov=backend --cov-report=term-missing --cov-fail-under=60
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install frontend dependencies
+        run: npm install
+      - name: Type-check & build production bundle
+        env:
+          VITE_API_BASE_URL: http://localhost:8000
+        run: npm run build
+
+  docker-build-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate docker-compose.yml
+        run: |
+          cp .env.example .env
+          docker compose config -q
+      - name: Build pipeline Docker image
+        run: docker build -t returnsense-pipeline:ci -f pipelines/Dockerfile .
+      - name: Build backend Docker image
+        run: docker build -t returnsense-backend:ci -f backend/Dockerfile .
+      - name: Build frontend Docker image
+        run: docker build -t returnsense-frontend:ci -f frontend/Dockerfile ./frontend

@@ -1,0 +1,9 @@
+# ReturnSense — Ruff Configuration
+line-length = 120
+target-version = "py312"
+
+[lint]
+# B008: FastAPI canonical Depends()/model default arguments
+# SIM117: Explicit nested connection/cursor context managers for readability
+# BLE001/S110: Intentional graceful fallbacks around optional Neo4j/Ollama/ST services
+ignore = ["B008", "SIM117", "BLE001", "S110"]
