@@ -23,7 +23,7 @@ jobs:
       - name: Syntax verify Databricks notebooks
         run: python -m py_compile pipelines/databricks/*.py
       - name: Run unit tests with coverage gate (AC-09 >= 60%)
-        run: pytest tests/test_unit_ci.py --cov=backend --cov-report=term-missing --cov-fail-under=60
+        run: python -m pytest tests/test_unit_ci.py --cov=backend --cov-report=term-missing --cov-fail-under=60
 
   frontend-build:
     runs-on: ubuntu-latest
